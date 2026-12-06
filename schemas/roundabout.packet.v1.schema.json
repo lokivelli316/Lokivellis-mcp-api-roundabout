@@ -21,67 +21,146 @@
     "status"
   ],
   "properties": {
-    "schema_version": {"const": "roundabout.packet.v1"},
-    "packet_id": {"type":"string","minLength":1},
-    "correlation_id": {"type":"string","minLength":1},
-    "parent_packet_id": {"type":["string","null"]},
-    "created_at": {"type":"string","format":"date-time"},
-    "source": {"$ref":"#/$defs/seat"},
-    "destination": {"$ref":"#/$defs/seat"},
+    "schema_version": {
+      "const": "roundabout.packet.v1"
+    },
+    "packet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_packet_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "$ref": "#/$defs/seat"
+    },
+    "destination": {
+      "$ref": "#/$defs/seat"
+    },
     "route_intent": {
-      "type":"object",
+      "type": "object",
       "additionalProperties": false,
-      "required":["operation","preserve_semantics","inspect_before_execute"],
-      "properties":{
-        "operation":{"type":"string","minLength":1},
-        "preserve_semantics":{"const":true},
-        "inspect_before_execute":{"type":"boolean"}
+      "required": [
+        "operation",
+        "preserve_semantics",
+        "inspect_before_execute"
+      ],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preserve_semantics": {
+          "const": true
+        },
+        "inspect_before_execute": {
+          "type": "boolean"
+        }
       }
     },
     "payload": {},
     "constraints": {
-      "type":"array",
-      "items":{"type":"string"},
-      "uniqueItems":true
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
     },
     "routing": {
-      "type":"object",
+      "type": "object",
       "additionalProperties": false,
-      "required":["policy","candidates","allow_manual_shuttle","fail_closed"],
-      "properties":{
-        "policy":{"const":"NATIVE_BYPASS_WORKAROUND_FALLBACK"},
-        "candidates":{
-          "type":"array",
-          "minItems":1,
-          "items":{"$ref":"#/$defs/routeCandidate"}
+      "required": [
+        "policy",
+        "candidates",
+        "allow_manual_shuttle",
+        "fail_closed"
+      ],
+      "properties": {
+        "policy": {
+          "const": "NATIVE_BYPASS_WORKAROUND_FALLBACK"
         },
-        "allow_manual_shuttle":{"type":"boolean"},
-        "fail_closed":{"const":true}
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/routeCandidate"
+          }
+        },
+        "allow_manual_shuttle": {
+          "type": "boolean"
+        },
+        "fail_closed": {
+          "const": true
+        },
+        "selected_route_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "return_contract": {
-      "type":"object",
+      "type": "object",
       "additionalProperties": false,
-      "required":["reply_to","artifact_mode","include_blockers"],
-      "properties":{
-        "reply_to":{"type":"string","minLength":1},
-        "artifact_mode":{"type":"string","enum":["INLINE","REFERENCE","BOTH"]},
-        "include_blockers":{"const":true}
+      "required": [
+        "reply_to",
+        "artifact_mode",
+        "include_blockers"
+      ],
+      "properties": {
+        "reply_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_mode": {
+          "type": "string",
+          "enum": [
+            "INLINE",
+            "REFERENCE",
+            "BOTH"
+          ]
+        },
+        "include_blockers": {
+          "const": true
+        }
       }
     },
     "receipt_contract": {
-      "type":"object",
+      "type": "object",
       "additionalProperties": false,
-      "required":["required","schema","production_evidence_requires_verified_live_route"],
-      "properties":{
-        "required":{"const":true},
-        "schema":{"type":"string","minLength":1},
-        "production_evidence_requires_verified_live_route":{"const":true}
+      "required": [
+        "required",
+        "schema",
+        "production_evidence_requires_verified_live_route"
+      ],
+      "properties": {
+        "required": {
+          "const": true
+        },
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "production_evidence_requires_verified_live_route": {
+          "const": true
+        }
       }
     },
     "status": {
-      "type":"string",
-      "enum":[
+      "type": "string",
+      "enum": [
         "REQUESTED",
         "FAILED_PREFLIGHT",
         "DISPATCHED",
@@ -94,18 +173,27 @@
   },
   "$defs": {
     "seat": {
-      "type":"object",
+      "type": "object",
       "additionalProperties": false,
-      "required":["seat_id","environment"],
-      "properties":{
-        "seat_id":{"type":"string","minLength":1},
-        "environment":{"type":"string","minLength":1}
+      "required": [
+        "seat_id",
+        "environment"
+      ],
+      "properties": {
+        "seat_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "routeCandidate": {
-      "type":"object",
+      "type": "object",
       "additionalProperties": false,
-      "required":[
+      "required": [
         "route_id",
         "class",
         "transport",
@@ -114,14 +202,50 @@
         "credential_binding",
         "evidence_class"
       ],
-      "properties":{
-        "route_id":{"type":"string","minLength":1},
-        "class":{"type":"string","enum":["NATIVE","BYPASS","WORKAROUND","FALLBACK"]},
-        "transport":{"type":"string","minLength":1},
-        "adapter":{"type":"string","minLength":1},
-        "state":{"type":"string","enum":["AVAILABLE","UNVERIFIED","BLOCKED","DISABLED"]},
-        "credential_binding":{"type":"string","description":"Non-secret identifier only."},
-        "evidence_class":{"type":"string","enum":["LIVE_ROUTE","MANUAL_SHUTTLE","TEST","FAULT_LAB"]}
+      "properties": {
+        "route_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class": {
+          "type": "string",
+          "enum": [
+            "NATIVE",
+            "BYPASS",
+            "WORKAROUND",
+            "FALLBACK"
+          ]
+        },
+        "transport": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "AVAILABLE",
+            "UNVERIFIED",
+            "BLOCKED",
+            "DISABLED"
+          ]
+        },
+        "credential_binding": {
+          "type": "string",
+          "description": "Non-secret identifier only."
+        },
+        "evidence_class": {
+          "type": "string",
+          "enum": [
+            "LIVE_ROUTE",
+            "MANUAL_SHUTTLE",
+            "TEST",
+            "FAULT_LAB"
+          ]
+        }
       }
     }
   }
